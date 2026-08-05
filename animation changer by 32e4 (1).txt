@@ -1,0 +1,214 @@
+leaked at discord.gg/luascripts by 32e4 lmk if this gets resold open ticket there for 5 hours free trial
+
+-- Animation Changer | .gg/luascripts | English | Full List + New Animations
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+
+-- COMPLETE animation list (original + new Wicked/Família)
+local rawAnimations = {
+    -- Normal
+    {name="Astronaut", idle1="891621366", idle2="891633237", walk="891667138", run="891636393", jump="891627522", climb="891609353", fall="891617961"},
+    {name="Bubbly", idle1="910004836", idle2="910009958", walk="910034870", run="910025107", jump="910016857", fall="910001910", swimIdle="910030921", swim="910028158"},
+    {name="Cartoony", idle1="742637544", idle2="742638445", walk="742640026", run="742638842", jump="742637942", climb="742636889", fall="742637151"},
+    {name="Elder", idle1="845397899", idle2="845400520", walk="845403856", run="845386501", jump="845398858", climb="845392038", fall="845396048"},
+    {name="Knight", idle1="657595757", idle2="657568135", walk="657552124", run="657564596", jump="658409194", climb="658360781", fall="657600338"},
+    {name="Levitation", idle1="616006778", idle2="616008087", walk="616013216", run="616010382", jump="616008936", climb="616003713", fall="616005863"},
+    {name="Mage", idle1="707742142", idle2="707855907", walk="707897309", run="707861613", jump="707853694", climb="707826056", fall="707829716"},
+    {name="Ninja", idle1="656117400", idle2="656118341", walk="656121766", run="656118852", jump="656117878", climb="656114359", fall="656115606"},
+    {name="Pirate", idle1="750781874", idle2="750782770", walk="750785693", run="750783738", jump="750782230", climb="750779899", fall="750780242"},
+    {name="Robot", idle1="616088211", idle2="616089559", walk="616095330", run="616091570", jump="616090535", climb="616086039", fall="616087089"},
+    {name="Stylish", idle1="616136790", idle2="616138447", walk="616146177", run="616140816", jump="616139451", climb="616133594", fall="616134815"},
+    {name="SuperHero", idle1="616111295", idle2="616113536", walk="616122287", run="616117076", jump="616115533", climb="616104706", fall="616108001"},
+    {name="Toy", idle1="782841498", idle2="782845736", walk="782843345", run="782842708", jump="782847020", climb="782843869", fall="782846423"},
+    {name="Vampire", idle1="1083445855", idle2="1083450166", walk="1083473930", run="1083462077", jump="1083455352", climb="1083439238", fall="1083443587"},
+    {name="Werewolf", idle1="1083195517", idle2="1083214717", walk="1083178339", run="1083216690", jump="1083218792", climb="1083182000", fall="1083189019"},
+    {name="Zombie", idle1="616158929", idle2="616160636", walk="616168032", run="616163682", jump="616161997", climb="616156119", fall="616157476"},
+    -- Special
+    {name="Patrol", idle1="1149612882", idle2="1150842221", walk="1151231493", run="1150967949", jump="1148811837", climb="1148811837", fall="1148863382"},
+    {name="Confident", idle1="1069977950", idle2="1069987858", walk="1070017263", run="1070001516", jump="1069984524", climb="1069946257", fall="1069973677"},
+    {name="Popstar", idle1="1212900985", idle2="1150842221", walk="1212980338", run="1212980348", jump="1212954642", climb="1213044953", fall="1212900995"},
+    {name="Cowboy", idle1="1014390418", idle2="1014398616", walk="1014421541", run="1014401683", jump="1014394726", climb="1014380606", fall="1014384571"},
+    {name="Ghost", idle1="616006778", idle2="616008087", walk="616013216", run="616013216", jump="616008936", fall="616005863", swimIdle="616012453", swim="616011509"},
+    {name="Sneaky", idle1="1132473842", idle2="1132477671", walk="1132510133", run="1132494274", jump="1132489853", climb="1132461372", fall="1132469004"},
+    {name="Princess", idle1="941003647", idle2="941013098", walk="941028902", run="941015281", jump="941008832", climb="940996062", fall="941000007"},
+    -- Other (original)
+    {name="None", idle1="0", idle2="0", walk="0", run="0", jump="0", climb="0", fall="0", swimIdle="0", swim="0"},
+    {name="Anthro (Default)", idle1="2510196951", idle2="2510197257", walk="2510202577", run="2510198475", jump="2510197830", climb="2510192778", fall="2510195892"},
+    -- NEW: Wicked & Família (no IDs, set to 0 = default/none)
+    {name="Wicked Dancing Through Life", idle1="0", idle2="0", walk="0", run="0", jump="0", climb="0", fall="0"},
+    {name="Wicked Popular", idle1="0", idle2="0", walk="0", run="0", jump="0", climb="0", fall="0"},
+    {name="Família", idle1="0", idle2="0", walk="0", run="0", jump="0", climb="0", fall="0"},
+}
+
+-- Sort alphabetically (case-insensitive)
+table.sort(rawAnimations, function(a,b) return string.lower(a.name) < string.lower(b.name) end)
+
+-- Apply animation
+local function setAnimation(anim)
+    local character = LocalPlayer.Character
+    if not character then return end
+    local animate = character:FindFirstChild("Animate")
+    if not animate then return end
+    
+    local function set(container, name, id)
+        local animObj = container and container:FindFirstChild(name)
+        if animObj and id then
+            animObj.AnimationId = "http://www.roblox.com/asset/?id=" .. id
+        end
+    end
+    
+    set(animate:FindFirstChild("idle"), "Animation1", anim.idle1)
+    set(animate:FindFirstChild("idle"), "Animation2", anim.idle2)
+    set(animate:FindFirstChild("walk"), "WalkAnim", anim.walk)
+    set(animate:FindFirstChild("run"), "RunAnim", anim.run)
+    set(animate:FindFirstChild("jump"), "JumpAnim", anim.jump)
+    set(animate:FindFirstChild("climb"), "ClimbAnim", anim.climb)
+    set(animate:FindFirstChild("fall"), "FallAnim", anim.fall)
+    if anim.swimIdle then set(animate:FindFirstChild("swimidle"), "SwimIdle", anim.swimIdle) end
+    if anim.swim then set(animate:FindFirstChild("swim"), "Swim", anim.swim) end
+    
+    local humanoid = character:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Jump = true
+        task.wait(0.05)
+        humanoid.Jump = false
+    end
+end
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "AnimationChanger"
+gui.Parent = CoreGui
+gui.ResetOnSpawn = false
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.BackgroundColor3 = Color3.fromRGB(25, 45, 80)
+main.BackgroundTransparency = 0.2
+main.BorderSizePixel = 2
+main.BorderColor3 = Color3.fromRGB(80, 180, 255)
+main.Size = UDim2.new(0, 360, 0, 500)
+main.Position = UDim2.new(0.5, -180, 0.1, 0)
+main.Active = true
+main.Draggable = true
+
+local corner = Instance.new("UICorner")
+corner.Parent = main
+corner.CornerRadius = UDim.new(0, 12)
+
+-- Title bar (no buttons)
+local top = Instance.new("Frame")
+top.Parent = main
+top.BackgroundColor3 = Color3.fromRGB(20, 35, 65)
+top.BackgroundTransparency = 0.2
+top.Size = UDim2.new(1, 0, 0, 45)
+
+local topCorner = Instance.new("UICorner")
+topCorner.Parent = top
+topCorner.CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel")
+title.Parent = top
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, -20, 1, 0)
+title.Position = UDim2.new(0, 15, 0, 0)
+title.Font = Enum.Font.GothamBold
+title.Text = "Animation Changer"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 18
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Search box
+local searchBox = Instance.new("TextBox")
+searchBox.Parent = main
+searchBox.BackgroundColor3 = Color3.fromRGB(15, 35, 70)
+searchBox.BackgroundTransparency = 0.2
+searchBox.BorderSizePixel = 1
+searchBox.BorderColor3 = Color3.fromRGB(80, 180, 255)
+searchBox.Size = UDim2.new(1, -20, 0, 36)
+searchBox.Position = UDim2.new(0, 10, 0, 55)
+searchBox.Font = Enum.Font.Gotham
+searchBox.PlaceholderText = "🔍 Search animations..."
+searchBox.Text = ""
+searchBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+searchBox.TextSize = 15
+local searchCorner = Instance.new("UICorner")
+searchCorner.Parent = searchBox
+searchCorner.CornerRadius = UDim.new(0, 8)
+
+-- Scrollable list
+local scroll = Instance.new("ScrollingFrame")
+scroll.Parent = main
+scroll.BackgroundColor3 = Color3.fromRGB(25, 45, 80)
+scroll.BackgroundTransparency = 0.4
+scroll.BorderSizePixel = 0
+scroll.Position = UDim2.new(0, 10, 0, 100)
+scroll.Size = UDim2.new(1, -20, 1, -115)
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.ScrollBarThickness = 6
+scroll.ScrollBarImageColor3 = Color3.fromRGB(80, 180, 255)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+local scrollCorner = Instance.new("UICorner")
+scrollCorner.Parent = scroll
+scrollCorner.CornerRadius = UDim.new(0, 8)
+
+local layout = Instance.new("UIListLayout")
+layout.Parent = scroll
+layout.Padding = UDim.new(0, 5)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+
+-- Build list with live search
+local function buildList(filter)
+    for _, child in ipairs(scroll:GetChildren()) do
+        if child:IsA("TextButton") then
+            child:Destroy()
+        end
+    end
+    
+    local lowerFilter = string.lower(filter)
+    for _, anim in ipairs(rawAnimations) do
+        if filter == "" or string.find(string.lower(anim.name), lowerFilter, 1, true) then
+            local btn = Instance.new("TextButton")
+            btn.Parent = scroll
+            btn.BackgroundColor3 = Color3.fromRGB(30, 55, 100)
+            btn.BackgroundTransparency = 0.2
+            btn.BorderSizePixel = 1
+            btn.BorderColor3 = Color3.fromRGB(80, 180, 255)
+            btn.Size = UDim2.new(1, -10, 0, 34)
+            btn.Font = Enum.Font.Gotham
+            btn.Text = anim.name
+            btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            btn.TextSize = 14
+            btn.TextXAlignment = Enum.TextXAlignment.Left
+            local pad = Instance.new("UIPadding")
+            pad.Parent = btn
+            pad.PaddingLeft = UDim.new(0, 12)
+            local btnCorner = Instance.new("UICorner")
+            btnCorner.Parent = btn
+            btnCorner.CornerRadius = UDim.new(0, 6)
+            
+            btn.MouseButton1Click:Connect(function()
+                setAnimation(anim)
+            end)
+        end
+    end
+    
+    local spacer = Instance.new("Frame")
+    spacer.Parent = scroll
+    spacer.BackgroundTransparency = 1
+    spacer.Size = UDim2.new(1, 0, 0, 8)
+end
+
+searchBox:GetPropertyChangedSignal("Text"):Connect(function()
+    buildList(searchBox.Text)
+end)
+
+buildList("") -- Initial full list
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    scroll.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y + 8)
+end)
+
+print(".gg/luascripts - Animation Changer loaded (full list + new animations)")
